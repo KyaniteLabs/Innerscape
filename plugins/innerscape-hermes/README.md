@@ -113,3 +113,7 @@ It runs the real `plugin.js` against stubbed SDK and React modules and checks wh
 After changing the fonts or the cairn, rebuild the embedded copies with `python3 tools/embed-assets.py`.
 
 License: MIT, the same as Innerscape. The unstuck skill is adapted from Unstuck Coach (KyaniteLabs/unstuck-coach-live, MIT License © Kyanite Labs); its notice carries over.
+
+## Want it set up for you?
+
+KyaniteLabs installs and configures Hermes Agent setups for a fixed price: <https://kyanitelabs.tech/hermes-setup>
