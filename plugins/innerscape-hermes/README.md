@@ -18,6 +18,13 @@ You're talking to your agent at the end of a long day and you want to note how i
 ## Install
 
 ```bash
+hermes plugins install innerscape
+hermes plugins enable innerscape
+```
+
+`innerscape` is the catalog entry, pinned to a reviewed commit of this repository. To install straight from the default branch instead:
+
+```bash
 hermes plugins install KyaniteLabs/Innerscape/plugins/innerscape-hermes
 hermes plugins enable innerscape
 ```

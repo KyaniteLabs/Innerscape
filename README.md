@@ -24,40 +24,39 @@ Personal growth OS — self-awareness, productivity, and well-being in one unifi
 
 ## Quick Start
 
+One line installs and starts Innerscape. You answer one question — where the database is — and the installer does the rest: it generates the secret, writes the configuration file (mode 0600), installs the dependencies, creates the database schema and starts the server.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/KyaniteLabs/Innerscape/main/install.sh | bash
+```
+
+```
+Where is the database? [default: the Postgres this installer starts]
+```
+
+Press Enter to let the installer start a Postgres container for you (Docker must be running), or paste your own `postgresql://` URL. The installer then prints:
+
+```
+==> Innerscape is running
+    API      http://localhost:3001/api/v1
+    health   http://localhost:3001/health
+```
+
+It clones the repository to `~/innerscape` (set `INNERSCAPE_HOME` to change that), or runs in the checkout you start it from. The server keeps running after the terminal that ran the line closes. Run the same line again and it asks nothing and changes nothing that exists; it only starts what is stopped. To stop it: `kill $(cat ~/innerscape/.innerscape/api.pid)` and `docker stop innerscape-db`.
+
 ### Prerequisites
 
-- Node.js 22+ recommended (root `engines` allows >=20)
-- PostgreSQL 16+
-- Expo CLI
+- Node.js 22 or later
+- Docker, only when you take the default answer
+- `setsid`, for a server that keeps running after its terminal closes. Linux has it; macOS does not ship it, so there the server stops with the terminal that started it — the installer says so, and the same line starts it again.
 
-### Backend
+### Mobile app
 
-```bash
-cd apps/backend
-cp .env.example .env    # Edit with your DB connection
-# Generate a local JWT secret: openssl rand -base64 32
-npm ci
-npx prisma migrate dev
-npm run dev
-```
+The Expo app runs from source; see [CONTRIBUTING.md](CONTRIBUTING.md#run-the-mobile-app-from-source).
+
+### Deploy with Docker Compose
 
 For Docker Compose deployments, set `POSTGRES_PASSWORD` and `JWT_SECRET` in the deployment environment before starting the stack; the compose file intentionally refuses to boot with placeholder production secrets.
-
-### Mobile
-
-```bash
-cd apps/mobile
-npm ci
-npx expo start
-```
-
-### Run Tests
-
-```bash
-cd apps/backend
-npm test                # integration tests
-npx tsc --noEmit        # Zero errors
-```
 
 ## Agent Surfaces
 
@@ -66,7 +65,7 @@ Innerscape exposes three local agent surfaces for project and reflective workflo
 - CLI: `npm run cli -- brief`, `npm run cli -- modules`, or `npm run cli -- plan --focus "weekly review" --energy low`.
 - MCP: `node tools/innerscape-mcp.mjs` starts a stdio MCP server with tools for the project brief, module map, and bounded planning prompts. Point MCP clients at `node` directly: `npm run` prints a banner on stdout, which breaks the JSON-RPC stream.
 - Skill: [`skills/innerscape/SKILL.md`](skills/innerscape/SKILL.md) tells compatible agents how to use Innerscape without overstepping into diagnosis or major life automation.
-- Hermes plugin: [`plugins/innerscape-hermes`](plugins/innerscape-hermes/README.md) lets Hermes save check-ins and journal entries to your own server, read back today and coach you when you're stuck, with saving off on chat platforms by default.
+- Hermes plugin: `hermes plugins install innerscape` lets Hermes save check-ins and journal entries to your own server, read back today and coach you when you're stuck, with saving off on chat platforms by default ([`plugins/innerscape-hermes`](plugins/innerscape-hermes/README.md)).
 
 Example MCP config from an installed checkout:
 
