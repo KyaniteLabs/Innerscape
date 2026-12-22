@@ -67,7 +67,8 @@ api_up() {
 }
 
 # Prints a database URL with its password replaced, so it can go on screen.
-mask_url() { printf '%s' "$1" | sed -E 's#(://[^:/@]+):[^@]*@#\1:<hidden>@#'; }
+# The span is greedy up to the LAST @: a password may itself hold a raw @ (N1).
+mask_url() { printf '%s' "$1" | sed -E 's#(://[^:/@]+):.*@#\1:<hidden>@#'; }
 
 # --- 1. Find the checkout ------------------------------------------------------
 # Under `curl | bash` there is no script directory: use the current directory when
