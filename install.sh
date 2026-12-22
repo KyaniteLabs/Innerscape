@@ -5,8 +5,10 @@
 #   curl -fsSL https://raw.githubusercontent.com/KyaniteLabs/Innerscape/main/install.sh | bash
 #
 # Or, from a checkout:
-#   ./install.sh
+#   ./install.sh [--ref <branch|tag|commit>]
 #
+# --ref pins the clone that the one line makes to one commit; without it the
+# repository's default branch is used.
 # It asks once where the database is. Enter = a Postgres container it starts and
 # keeps (Docker must be running); or paste your own postgresql:// URL. It then
 # generates the secret itself, writes apps/backend/.env (mode 0600), installs,
@@ -32,6 +34,15 @@ say()  { printf '\n==> %s\n' "$*"; }
 note() { printf '    %s\n' "$*"; }
 die()  { printf '\nError: %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
+
+REF=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --ref) REF="${2:-}"; [ -n "$REF" ] || die "--ref needs a branch, tag or commit"; shift 2 ;;
+    --ref=*) REF="${1#--ref=}"; shift ;;
+    *) die "unknown argument: $1 (usage: install.sh [--ref <branch|tag|commit>])" ;;
+  esac
+done
 
 random_hex()   { node -e 'process.stdout.write(require("crypto").randomBytes(24).toString("hex"))'; }
 random_token() { node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("base64"))'; }
@@ -71,7 +82,14 @@ else
   else
     say "Fetching Innerscape into $ROOT"
     mkdir -p "$(dirname "$ROOT")"
-    git clone --quiet "$REPO_URL" "$ROOT"
+    if [ -n "$REF" ]; then
+      # One form for a branch, a tag or a commit: GitHub serves a fetch at any sha.
+      git init -q "$ROOT"
+      git -C "$ROOT" fetch -q --depth 1 "$REPO_URL" "$REF"
+      git -C "$ROOT" checkout -q --detach FETCH_HEAD
+    else
+      git clone --quiet "$REPO_URL" "$ROOT"
+    fi
   fi
   cd "$ROOT"
 fi
