@@ -114,7 +114,10 @@ else
   if [ -z "$ANSWER" ]; then
     printf '\nWhere is the database? [default: the Postgres this installer starts] '
     if { : </dev/tty; } 2>/dev/null; then
-      IFS= read -r ANSWER </dev/tty || ANSWER=""
+      # The answer usually carries a password: do not echo it. The masked line
+      # printed after the file is written confirms what was taken.
+      IFS= read -r -s ANSWER </dev/tty || ANSWER=""
+      printf '\n'
     else
       printf '(no terminal to answer on, taking the default)\n'
     fi
