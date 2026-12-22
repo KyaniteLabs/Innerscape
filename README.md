@@ -42,12 +42,13 @@ Press Enter to let the installer start a Postgres container for you (Docker must
     health   http://localhost:3001/health
 ```
 
-It clones the repository to `~/innerscape` (set `INNERSCAPE_HOME` to change that), or runs in the checkout you start it from. Run the same line again and it asks nothing and changes nothing that exists; it only starts what is stopped. To stop it: `kill $(cat ~/innerscape/.innerscape/api.pid)` and `docker stop innerscape-db`.
+It clones the repository to `~/innerscape` (set `INNERSCAPE_HOME` to change that), or runs in the checkout you start it from. The server keeps running after the terminal that ran the line closes. Run the same line again and it asks nothing and changes nothing that exists; it only starts what is stopped. To stop it: `kill $(cat ~/innerscape/.innerscape/api.pid)` and `docker stop innerscape-db`.
 
 ### Prerequisites
 
 - Node.js 22 or later
 - Docker, only when you take the default answer
+- `setsid`, for a server that keeps running after its terminal closes. Linux has it; macOS does not ship it, so there the server stops with the terminal that started it — the installer says so, and the same line starts it again.
 
 ### Mobile app
 

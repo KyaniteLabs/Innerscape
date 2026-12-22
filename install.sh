@@ -12,7 +12,10 @@
 # It asks once where the database is. Enter = a Postgres container it starts and
 # keeps (Docker must be running); or paste your own postgresql:// URL. It then
 # generates the secret itself, writes apps/backend/.env (mode 0600), installs,
-# creates the database schema, starts the server and prints its address.
+# creates the database schema, starts the server and prints its address. The
+# server runs in a session of its own, so it keeps running after the session of
+# the terminal that ran this line ends (a logout, a closed tab, an SSH drop);
+# where the host has no setsid (macOS ships none) the installer says so instead.
 #
 # A second run asks nothing and changes nothing that exists; it only starts what
 # is stopped.
@@ -208,14 +211,28 @@ say "Creating the database schema (prisma migrate deploy)"
 (cd apps/backend && npx prisma migrate deploy)
 
 # --- 8. Start -------------------------------------------------------------------
+# 1 when this run started the server on a host that has no setsid.
+STARTED_WITHOUT_SETSID=0
 if api_up; then
   say "The server is already running"
 else
   say "Building and starting the server"
   npm run build --workspace=apps/backend
+  have setsid || STARTED_WITHOUT_SETSID=1
   (
     cd apps/backend
-    nohup node --env-file=.env dist/server.js >"$STATE_DIR/api.log" 2>&1 &
+    # The server must outlive the terminal that ran this line. nohup alone does
+    # not make that: Node resets SIGHUP to its default at startup, and the kernel
+    # sends SIGHUP to the terminal's foreground process group when the session
+    # ends. setsid puts the server in a session of its own, with no controlling
+    # terminal to hang up, and execs in place (a background child of a script is
+    # no process-group leader), so $! is still the server's pid. Without setsid
+    # (macOS ships none) the server keeps the plain line and the note below.
+    if [ "$STARTED_WITHOUT_SETSID" = 0 ]; then
+      setsid nohup node --env-file=.env dist/server.js </dev/null >"$STATE_DIR/api.log" 2>&1 &
+    else
+      nohup node --env-file=.env dist/server.js </dev/null >"$STATE_DIR/api.log" 2>&1 &
+    fi
     echo $! > "$API_PID_FILE"
   )
   for _ in $(seq 1 30); do
@@ -236,4 +253,7 @@ else
   note "stop     kill \$(cat .innerscape/api.pid)"
 fi
 note "again    re-run this installer: it asks nothing and starts only what is stopped"
+if [ "$STARTED_WITHOUT_SETSID" = 1 ]; then
+  note "note     this host has no setsid: the server stops when the terminal that started it closes; run this line again to start it"
+fi
 note "plugin   hermes plugins install innerscape"

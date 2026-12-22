@@ -39,6 +39,12 @@ npx tsc --noEmit        # Zero errors
 
 The integration tests need a database: set `DATABASE_URL` in `apps/backend/.env` and apply the schema first with `npx prisma db push`.
 
+The installer has one test of its own, that the server it starts survives the end of the terminal session it was started from (Linux, Python 3, and either Docker for the default answer or `INNERSCAPE_DATABASE_URL` set):
+
+```bash
+python3 tools/pty_survive.py --scenario leader-exit --home /tmp/innerscape-pty --installer install.sh --cwd . --out /tmp/innerscape-pty/out --answer ""
+```
+
 ## Reports
 
 Issues and pull requests go to [GitHub](https://github.com/KyaniteLabs/Innerscape). Keep public docs free of secrets and machine-local paths.
