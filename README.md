@@ -1,10 +1,7 @@
 # Innerscape
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="branding/innerscape-lockup-transparent-light-ink.png">
-    <img src="branding/innerscape-lockup-transparent-dark-ink.png" alt="Innerscape by KyaniteLabs" width="420">
-  </picture>
+  <img src="branding/innerscape-hero.webp" alt="Innerscape — local-first personal growth OS and Unstuck Coach Hermes plugin by KyaniteLabs" width="100%">
 </p>
 
 > Innerscape is a personal growth OS — journaling, emotional check-ins, habits and goals, body/sleep logs, and a PARA-style hub — built as a TypeScript suite (Fastify backend + Expo mobile app).
