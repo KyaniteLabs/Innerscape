@@ -1,4 +1,17 @@
+![Innerscape — personal growth OS and Hermes Agent plugin by KyaniteLabs](https://kyanitelabs.tech/static/brand/portfolio/innerscape.webp)
+
 # Innerscape
+
+[![Hermes Plugin](https://img.shields.io/badge/Hermes-hermes_plugins_install_innerscape-00B8A9?style=flat-square)](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/innerscape.yaml)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Fastify_%2B_Expo-087DCC?style=flat-square)](https://github.com/KyaniteLabs/Innerscape)
+[![KyaniteLabs](https://img.shields.io/badge/KyaniteLabs-Open_Source-07131B?style=flat-square)](https://kyanitelabs.tech/projects/innerscape)
+
+<p align="center">
+  <a href="#stack">Stack</a> &middot;
+  <a href="#quick-start">Quick Start</a> &middot;
+  <a href="#common-questions--community">FAQ &amp; Community</a> &middot;
+  <a href="https://kyanitelabs.tech/projects/innerscape">Project Page</a>
+</p>
 
 <p align="center">
   <picture>
@@ -11,7 +24,7 @@
 
 **TL;DR:** Innerscape — self-hosted personal growth OS for self-awareness, productivity, and well-being. Best for people who want journaling, reflection, habits, and reviews in one app they control. Keywords: personal growth OS, journaling app, self-hosted well-being.
 
-Personal growth OS — self-awareness, productivity, and well-being in one unified TypeScript suite.
+Active as of 2026 — ships as both a self-hosted TypeScript suite (Fastify + Expo) and an official [Hermes Agent plugin](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/innerscape.yaml) (`hermes plugins install innerscape`) with a built-in Unstuck Coach.
 
 ## Stack
 
@@ -136,62 +149,17 @@ More from [KyaniteLabs](https://kyanitelabs.tech). Related projects:
 → More at **[kyanitelabs.tech](https://kyanitelabs.tech)**
 
 <!-- s-plus-geo:start -->
+## Common Questions & Community
 
-## What is Innerscape?
+### What is Innerscape and who is it for?
 
-**Innerscape** is a **personal growth OS** — self-awareness, productivity, and well-being in one TypeScript suite: a Fastify/Prisma backend and an Expo mobile app with Mind, Flow, Body, and Hub tabs.
+Innerscape is a self-hosted personal growth OS built by [KyaniteLabs](https://kyanitelabs.tech) for developers, builders, and neurodivergent or reflective users who want journaling, emotional check-ins, habits, goals, sleep logs, and reviews in one private stack they control. It is personal tooling, not clinical therapy or medical software.
 
-| | |
-| --- | --- |
-| **Product** | Innerscape |
-| **Category** | personal growth OS (journaling, habits, body, and reflection app) |
-| **Best for** | people who want journaling, reflection, habits, goals, and reviews in one self-hosted app |
-| **Not** | a clinical therapy product or medical diagnosis tool |
-| **Source** | [GitHub](https://github.com/KyaniteLabs/Innerscape) · [Forgejo](https://git.kyanitelabs.tech/KyaniteLabs/Innerscape) (private, maintainers only) |
-| **Keywords** | personal growth OS, journaling app, habit tracker, self-hosted well-being, PARA hub |
+### How is Innerscape different from cloud habit and journaling apps?
 
-## Who it's for
+Unlike subscription cloud apps that lock personal reflections behind proprietary APIs, Innerscape runs on your own PostgreSQL/Fastify stack (plus an Expo mobile app and official Hermes Desktop plugin) so your journaling data stays local and inspectable.
 
-- Primary: people who want journaling, reflection, habits, goals, and reviews in one self-hosted app
-- Use when you need to track mood, journal, build habits, and run daily/weekly reviews in one place you control
-- Skip if you need a clinical therapy product or medical diagnosis tool
+### Where is the community and canonical source hosted?
 
-## FAQ
-
-### What is Innerscape?
-
-**Innerscape** is a **personal growth OS** — self-awareness, productivity, and well-being in one TypeScript suite: a Fastify/Prisma backend and an Expo mobile app with Mind, Flow, Body, and Hub tabs.
-
-### Who should use Innerscape?
-
-People who want journaling, reflection, habits, goals, and reviews in one self-hosted app.
-
-### How is Innerscape different?
-
-Unlike single-purpose journaling or habit apps, Innerscape combines reflection, habits, body logs, and a knowledge hub in one self-hostable stack; it is positioned as personal tooling, not clinical software.
-
-### Is Innerscape production software?
-
-Treat the README status and release tags as source of truth for maturity. Validate against your own requirements before production use.
-
-## Status
-
-- Maintained as of 2026 on the default branch
-- Prefer release tags when pinning dependencies
-- Report issues on [GitHub](https://github.com/KyaniteLabs/Innerscape/issues)
-
-## Agent surface
-
-- Coding agents: read this README first, then repo docs/`AGENTS.md` if present
-- Prefer machine-readable briefs (`llms.txt`) when the repo ships one
-- MCP or skill entrypoints are documented in-repo when applicable
-
-## Contributing
-
-Issues and PRs welcome on [GitHub](https://github.com/KyaniteLabs/Innerscape). Keep public docs free of secrets and machine-local paths.
-
-## License
-
-See [LICENSE](LICENSE) in this repository (or package metadata if license is package-only).
-
+Canonical development runs on [Forgejo](https://git.kyanitelabs.tech/KyaniteLabs/Innerscape) and mirrors to [GitHub](https://github.com/KyaniteLabs/Innerscape). Issues and pull requests are welcome; see [LICENSE](LICENSE). Coding agents exploring this repository can inspect this README, `llms.txt`, and `AGENTS.md`. Part of [KyaniteLabs](https://github.com/KyaniteLabs) ([Sponsor open-source work](https://github.com/sponsors/KyaniteLabs)).
 <!-- s-plus-geo:end -->
