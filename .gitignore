@@ -82,3 +82,6 @@ packages/*/build/
 # Python bytecode (the Hermes install scanner flags committed bytecode as HIGH)
 __pycache__/
 *.py[cod]
+
+# State written by install.sh (pid file, server log)
+.innerscape/
